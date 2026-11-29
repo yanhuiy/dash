@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+
+<title>2026-11-30 · 市场主线切换盘后看板</title>
+<style>
+:root {
+  --bg: #f4f6fb; --card: #ffffff; --text: #16202f; --muted: #6b7788;
+  --line: #e3e8f0; --accent: #2457d6; --accent-soft: #eaf0ff;
+  --green: #0f8a5f; --green-soft: #e3f6ee;
+  --red: #c43b3b; --red-soft: #fdeaea;
+  --orange: #b06a00; --orange-soft: #fff3dc;
+  --purple: #6b3fa0; --purple-soft: #f0e9fb;
+  --gray: #657184; --gray-soft: #eef1f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f141c; --card: #17202c; --text: #e9eef7; --muted: #95a3b8;
+    --line: #263242; --accent: #7aa2ff; --accent-soft: #1c2b4a;
+    --green: #64d3a4; --green-soft: #123328;
+    --red: #ff8b8b; --red-soft: #3a1c1f;
+    --orange: #f0b95f; --orange-soft: #362913;
+    --purple: #c3a5f7; --purple-soft: #2a2140;
+    --gray: #a1adbd; --gray-soft: #232c38;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 22px 16px 40px; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
+    "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 14px; line-height: 1.6;
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+.hero {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 18px; padding: 24px 26px; border-radius: 18px; color: #fff;
+  background: linear-gradient(120deg, #173a8a 0%, #2457d6 55%, #3c7af0 100%);
+  box-shadow: 0 14px 34px rgba(24, 56, 130, .18);
+}
+.eyebrow { margin: 0 0 4px; font-size: 11px; letter-spacing: .16em; opacity: .72; }
+.hero h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); letter-spacing: .02em; }
+.hero .sub { margin: 8px 0 0; font-size: 12.5px; opacity: .8; }
+.hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.pill {
+  display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 12px;
+  background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.32);
+}
+.date-select {
+  min-width: 180px; padding: 7px 10px; border-radius: 9px; font-size: 13px;
+  border: 1px solid rgba(255,255,255,.4); color: #fff; background: rgba(10,25,60,.35);
+}
+.date-select option { color: #16202f; background: #fff; }
+.meta-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
+  margin: 14px 0 0;
+}
+.meta-strip > div {
+  padding: 11px 14px; border-radius: 12px; background: var(--card);
+  border: 1px solid var(--line);
+}
+.meta-strip span { display: block; font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+.meta-strip strong { font-size: 13px; font-weight: 600; }
+.toc {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; font-size: 12px;
+}
+.toc a {
+  padding: 5px 12px; border-radius: 999px; text-decoration: none;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid transparent;
+}
+.toc a:hover { border-color: var(--accent); }
+.alert {
+  margin: 12px 0 0; padding: 11px 14px; border-radius: 12px; font-size: 12.5px;
+  color: var(--red); background: var(--red-soft); border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
+}
+.notice {
+  margin: 12px 0 0; padding: 11px 14px; border-radius: 12px; font-size: 12.5px;
+  color: var(--accent); background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+section { margin: 24px 0 0; }
+h2 {
+  display: flex; align-items: center; gap: 9px; margin: 0 0 12px;
+  font-size: 18px; letter-spacing: .01em;
+}
+h2 small { font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.letter {
+  display: inline-grid; place-items: center; width: 27px; height: 27px; border-radius: 8px;
+  font-size: 13px; color: var(--accent); background: var(--accent-soft);
+}
+.note { margin: 0 0 10px; color: var(--muted); font-size: 12.5px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.panel {
+  padding: 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+}
+.panel h3 { margin: 0 0 10px; font-size: 14.5px; }
+.news {
+  padding: 12px 13px; margin: 0 0 9px; border-radius: 11px; background: var(--bg);
+  border: 1px solid var(--line);
+}
+.news:last-child { margin-bottom: 0; }
+.news h4 { margin: 0; font-size: 13.5px; line-height: 1.45; }
+.news h4 a { color: var(--text); text-decoration: none; }
+.news h4 a:hover { color: var(--accent); text-decoration: underline; }
+.news-meta { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); }
+.news-summary { margin: 7px 0 0; font-size: 12.5px; color: var(--muted); }
+.muted { color: var(--muted); }
+.tag {
+  display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 10.5px;
+  color: var(--accent); background: var(--accent-soft);
+}
+.badge {
+  display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px;
+  font-weight: 600; white-space: nowrap;
+}
+.s-strengthen { color: var(--green); background: var(--green-soft); }
+.s-crowded { color: var(--orange); background: var(--orange-soft); }
+.s-weaken { color: var(--red); background: var(--red-soft); }
+.s-switch_candidate { color: var(--accent); background: var(--accent-soft); }
+.s-switch_confirmed { color: var(--purple); background: var(--purple-soft); }
+.s-observe, .s-none { color: var(--gray); background: var(--gray-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
+.chip {
+  padding: 3px 9px; border-radius: 8px; font-size: 11.5px;
+  color: var(--muted); background: var(--card); border: 1px solid var(--line);
+}
+.chip b { color: var(--text); }
+.table-wrap { overflow-x: auto; border-radius: 13px; border: 1px solid var(--line); background: var(--card); }
+.limit-table { max-height: 460px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11.5px; font-weight: 600; color: var(--muted); background: var(--bg); white-space: nowrap; }
+tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.card {
+  padding: 17px; border-radius: 15px; background: var(--card); border: 1px solid var(--line);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-head h3 { margin: 0; font-size: 14px; }
+.theme-name { margin: 10px 0 8px; font-size: 19px; }
+.metrics { display: flex; flex-wrap: wrap; gap: 6px 9px; font-size: 11.5px; color: var(--muted); }
+.metrics span { padding: 3px 8px; border-radius: 7px; background: var(--bg); }
+.metrics b { color: var(--text); font-weight: 600; }
+.conclusion { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.basis { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+.switch-note { margin: 8px 0 0; font-size: 12px; color: var(--orange); }
+details {
+  margin-top: 12px; padding: 14px 16px; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--line);
+}
+summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+details .table-wrap { margin-top: 12px; }
+.empty {
+  margin: 0; padding: 14px; border-radius: 10px; font-size: 12.5px;
+  color: var(--muted); background: var(--bg); border: 1px dashed var(--line);
+}
+footer {
+  margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: 11.5px; color: var(--muted);
+}
+footer p { margin: 4px 0; }
+@media (max-width: 640px) {
+  body { padding: 12px 10px 28px; }
+  .hero { padding: 19px 18px; }
+  .hero-side { align-items: flex-start; }
+  .metrics span { font-size: 11px; }
+}
+.tabbar {
+  display: flex; gap: 8px; margin: 14px 0 4px; padding-bottom: 2px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; border-bottom: 2px solid var(--line);
+}
+.tab {
+  flex: 0 0 auto; padding: 9px 16px; border: none; background: transparent; cursor: pointer;
+  font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap;
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+}
+.tab:hover { color: var(--accent); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tabpane { display: none; }
+.tabpane.active { display: block; }
+.stale-alert {
+  margin: 12px 0 0; padding: 11px 14px; border-radius: 12px; font-size: 12.5px;
+  color: var(--red); background: var(--red-soft);
+  border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
+}
+.chip-toggle { cursor: pointer; user-select: none; }
+.chip-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.chip-detail { display: none; width: 100%; margin: 2px 0 10px; }
+.chip-detail.open { display: block; }
+.filter-hidden { display: none; }
+.limit-toolbar { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+.limit-toolbar label { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">MARKET MAINLINE DASHBOARD</p>
+    <h1>市场主线切换盘后看板</h1>
+    <p class="sub">历史归档 ｜ 两个 Tab：新闻与催化 ｜ 主线与方向</p>
+  </div>
+  <div class="hero-side">
+    <span class="pill">历史快照</span>
+    <select class="date-select" aria-label="选择日期" onchange="if(this.value){location.href=this.value}"><option value="2026-10-21.html">2026-10-21（周三）</option><option value="2026-10-22.html">2026-10-22（周四）</option><option value="2026-10-23.html">2026-10-23（周五）</option><option value="" disabled>2026-10-24 · 非交易日</option><option value="" disabled>2026-10-25 · 非交易日</option><option value="" disabled>2026-10-26 · 数据缺失</option><option value="" disabled>2026-10-27 · 数据缺失</option><option value="" disabled>2026-10-28 · 数据缺失</option><option value="" disabled>2026-10-29 · 数据缺失</option><option value="" disabled>2026-10-30 · 数据缺失</option><option value="" disabled>2026-10-31 · 非交易日</option><option value="" disabled>2026-11-01 · 非交易日</option><option value="2026-11-02.html">2026-11-02（周一）</option><option value="2026-11-03.html">2026-11-03（周二）</option><option value="2026-11-04.html">2026-11-04（周三）</option><option value="2026-11-05.html">2026-11-05（周四）</option><option value="2026-11-06.html">2026-11-06（周五）</option><option value="" disabled>2026-11-07 · 非交易日</option><option value="" disabled>2026-11-08 · 非交易日</option><option value="2026-11-09.html">2026-11-09（周一）</option><option value="2026-11-10.html">2026-11-10（周二）</option><option value="2026-11-11.html">2026-11-11（周三）</option><option value="2026-11-12.html">2026-11-12（周四）</option><option value="2026-11-13.html">2026-11-13（周五）</option><option value="" disabled>2026-11-14 · 非交易日</option><option value="" disabled>2026-11-15 · 非交易日</option><option value="2026-11-16.html">2026-11-16（周一）</option><option value="2026-11-17.html">2026-11-17（周二）</option><option value="2026-11-18.html">2026-11-18（周三）</option><option value="2026-11-19.html">2026-11-19（周四）</option><option value="2026-11-20.html">2026-11-20（周五）</option><option value="" disabled>2026-11-21 · 非交易日</option><option value="" disabled>2026-11-22 · 非交易日</option><option value="2026-11-23.html">2026-11-23（周一）</option><option value="2026-11-24.html">2026-11-24（周二）</option><option value="2026-11-25.html">2026-11-25（周三）</option><option value="2026-11-26.html">2026-11-26（周四）</option><option value="2026-11-27.html">2026-11-27（周五）</option><option value="" disabled>2026-11-28 · 非交易日</option><option value="" disabled>2026-11-29 · 非交易日</option><option value="../index.html" selected>最新 · 2026-11-30</option></select>
+  </div>
+</header>
+
+<div class="meta-strip">
+  <div><span>快照日期</span><strong>2026-11-30（周一）</strong></div>
+  <div><span>生成时间（北京时间）</span><strong>2026-11-30T07:02:37+08:00</strong></div>
+  <div><span>行情截至</span><strong>2026-11-27</strong></div>
+  <div><span>基准指数</span><strong>000300</strong></div>
+  <div><span>页面刷新</span><strong>历史归档</strong></div>
+</div>
+
+<nav class="tabbar">
+  <button type="button" class="tab" data-tab="mainline">主线与方向</button>
+  <button type="button" class="tab" data-tab="news">新闻与催化</button>
+</nav>
+
+<div class="alert">今日缺失/降级信源：基准指数未更新到 2026-11-30，最新 2026-11-27</div>
+<div class="stale-alert">行情未更新到当日，指标基于 2026-11-27 收盘数据。</div>
+
+<div class="tabpane active" id="tab-mainline">
+  <section>
+    <h2><span class="letter">A</span> 美股期货走势</h2>
+    <p class="note">仅描述外围环境，不构成对A股涨跌的预测。</p>
+    <div class="table-wrap"><table><thead><tr><th>品种</th><th>最新</th><th>涨跌幅</th><th>近5日</th><th>近10日</th><th>趋势</th><th>行情时间</th><th>对A股主线影响</th></tr></thead><tbody><tr><td>美元指数</td><td>104.01</td><td>-0.03%</td><td>-0.4%</td><td>+0.5%</td><td>多头排列</td><td>2026-11-30 07:02:23</td><td>美元指数走弱，对黄金/有色等美元计价品种偏友好。</td></tr><tr><td>美国10年期国债收益率</td><td>4.94%</td><td>+0.09pct</td><td>+0.4%</td><td>-4.1%</td><td>震荡整理</td><td>2026-11-27</td><td>美债10年期收益率上行，对高估值成长风格偏压制（单位：百分点）。</td></tr><tr><td>在岸人民币</td><td>6.6541</td><td>+0.00%</td><td>-0.2%</td><td>-0.2%</td><td>空头排列</td><td>2026-11-28 03:00:00</td><td>行情持平，对A股主线影响中性。</td></tr><tr><td>富时中国A50期货</td><td>13,052.90</td><td>-0.08%</td><td>+2.0%</td><td>+2.3%</td><td>多头排列</td><td>2026-11-28 05:14:28</td><td>A50期货下跌，反映外资对A股大盘的情绪转弱。</td></tr><tr><td>纽约原油</td><td>83.03</td><td>-0.05%</td><td>+3.7%</td><td>-5.2%</td><td>空头排列</td><td>2026-11-30 07:02:33</td><td>油价下行，对能源/周期偏压制，中下游成本端改善。</td></tr><tr><td>标普500期货</td><td>7,315.85</td><td>+0.10%</td><td>+0.5%</td><td>-2.9%</td><td>震荡整理</td><td>2026-11-30 07:02:34</td><td>美股期货走强，成长风格风险偏好偏暖（AI算力/半导体）。</td></tr><tr><td>纽约黄金</td><td>3,683.20</td><td>+0.40%</td><td>+0.3%</td><td>-4.7%</td><td>震荡整理</td><td>2026-11-30 07:02:33</td><td>金价上行，对黄金主线偏利好。</td></tr><tr><td>美铜</td><td>561.70</td><td>+0.29%</td><td>-2.4%</td><td>-8.7%</td><td>震荡整理</td><td>2026-11-30 07:02:30</td><td>铜价上行，对有色/周期偏利好。</td></tr><tr><td>纳斯达克期货</td><td>26,832.85</td><td>+0.25%</td><td>-0.3%</td><td>-3.0%</td><td>震荡整理</td><td>2026-11-30 07:02:33</td><td>美股期货走强，成长风格风险偏好偏暖（AI算力/半导体）。</td></tr><tr><td>道琼斯期货</td><td>50,811.88</td><td>-0.02%</td><td>+2.1%</td><td>-2.9%</td><td>震荡整理</td><td>2026-11-30 07:02:17</td><td>美股期货走弱，成长风格风险偏好承压（AI算力/半导体）。</td></tr></tbody></table></div>
+  </section>
+
+  <section>
+    <h2><span class="letter">B</span> 三大方向</h2>
+    
+    
+    <div class="cards"><section class="card direction"><div class="card-head"><h3>当前最强主线</h3><span class="badge s-crowded">拥挤</span></div><h4 class="theme-name">AI算力/科技成长</h4><div class="metrics"><span>RS <b>-0.2%</b></span><span>量能 <b>1.41倍</b></span><span>龙头宽度 <b>+80%</b></span><span>催化 <b>3 条</b></span><span>涨停 <b>128/递增</b></span><span>载体 <b>指数 399363</b></span></div><p class="conclusion">RS -0.2%，量能 1.41倍，龙头宽度 80%，近5日催化 3条，涨停 128家/递增；状态拥挤。</p><p class="basis">选取依据：状态规则</p></section><section class="card direction"><div class="card-head"><h3>潜在切换方向</h3><span class="badge s-observe">观察</span><span class="badge s-none">兜底</span></div><h4 class="theme-name">半导体/国产替代</h4><div class="metrics"><span>RS <b>+10.1%</b></span><span>量能 <b>1.40倍</b></span><span>龙头宽度 <b>+80%</b></span><span>催化 <b>5 条</b></span><span>涨停 <b>98/递增</b></span><span>载体 <b>指数 980017</b></span></div><p class="conclusion">RS +10.1%，量能 1.40倍，龙头宽度 80%，近5日催化 5条，涨停 98家/递增；状态观察。</p><p class="basis">选取依据：相对排名兜底 · 近3日RS改善最大</p></section><section class="card direction"><div class="card-head"><h3>走弱/风险方向</h3><span class="badge s-observe">观察</span><span class="badge s-none">兜底</span></div><h4 class="theme-name">出海/高端制造</h4><div class="metrics"><span>RS <b>-1.3%</b></span><span>量能 <b>1.33倍</b></span><span>龙头宽度 <b>+20%</b></span><span>催化 <b>2 条</b></span><span>涨停 <b>73/递增</b></span><span>载体 <b>龙头等权组合</b></span></div><p class="conclusion">RS -1.3%，量能 1.33倍，龙头宽度 20%，近5日催化 2条，涨停 73家/递增；状态观察。</p><p class="basis">选取依据：相对排名兜底 · 5日跌幅最大</p></section></div>
+    <h3 style="margin:20px 0 8px;font-size:14px">切换雷达（仅列状态变化）</h3>
+    <p class="empty">今日无状态变化。</p>
+    <details>
+      <summary>全部主线指标与状态</summary>
+      <div class="table-wrap"><table><thead><tr><th>主线</th><th>池</th><th>状态</th><th>RS</th><th>量能倍数</th><th>龙头宽度</th><th>龙头覆盖</th><th>催化(5日)</th><th>涨停(家)</th><th>5日涨幅</th><th>趋势</th><th>载体</th><th>备注</th></tr></thead><tbody><tr><td>AI算力/科技成长</td><td>核心池</td><td><span class="badge s-crowded">拥挤</span></td><td>-0.2%</td><td>1.41</td><td>80%</td><td>5/5</td><td>3</td><td>128</td><td>+15.1%</td><td>▲ 多头排列（站上20日线·5/10金叉）</td><td>指数 399363</td><td>载体最新日期 2026-11-27 未到 2026-11-30；5日涨幅+15.1%｜量能1.41倍｜80%龙头5日涨幅&gt;20%</td></tr><tr><td>消费/内需</td><td>核心池</td><td><span class="badge s-observe">观察</span></td><td>+1.1%</td><td>1.21</td><td>60%</td><td>5/5</td><td>3</td><td>8</td><td>-1.4%</td><td>▼ 空头排列（跌破20日线·5日线&lt;10日线）</td><td>指数 000932</td><td>载体最新日期 2026-11-27 未到 2026-11-30；未满足强化/走弱/拥挤条件</td></tr><tr><td>红利防御/高股息</td><td>核心池</td><td><span class="badge s-observe">观察</span></td><td>-3.8%</td><td>1.17</td><td>100%</td><td>5/5</td><td>3</td><td>2</td><td>-1.1%</td><td>▼ 空头排列（跌破20日线·5日线&lt;10日线）</td><td>指数 000015</td><td>载体最新日期 2026-11-27 未到 2026-11-30；未满足强化/走弱/拥挤条件</td></tr><tr><td>黄金/贵金属</td><td>核心池</td><td><span class="badge s-observe">观察</span></td><td>+0.3%</td><td>1.19</td><td>40%</td><td>5/5</td><td>1</td><td>2</td><td>+9.5%</td><td>◆ 震荡整理（站上20日线·5日线&lt;10日线）</td><td>龙头等权组合</td><td>载体最新日期 2026-11-27 未到 2026-11-30；未满足强化/走弱/拥挤条件</td></tr><tr><td>医药/创新药</td><td>核心池</td><td><span class="badge s-observe">观察</span></td><td>-6.0%</td><td>1.18</td><td>80%</td><td>5/5</td><td>1</td><td>4</td><td>+4.4%</td><td>▼ 空头排列（跌破20日线·5日线&lt;10日线）</td><td>指数 399265</td><td>载体最新日期 2026-11-27 未到 2026-11-30；未满足强化/走弱/拥挤条件</td></tr><tr><td>半导体/国产替代</td><td>核心池</td><td><span class="badge s-observe">观察</span></td><td>+10.1%</td><td>1.40</td><td>80%</td><td>5/5</td><td>5</td><td>98</td><td>+7.4%</td><td>◆ 震荡整理（站上20日线·5日线&lt;10日线）</td><td>指数 980017</td><td>载体最新日期 2026-11-27 未到 2026-11-30；未满足强化/走弱/拥挤条件</td></tr><tr><td>周期/资源</td><td>观察池</td><td><span class="badge s-observe">观察</span></td><td>-8.1%</td><td>1.37</td><td>0%</td><td>5/5</td><td>0</td><td>13</td><td>+5.3%</td><td>▼ 空头排列（跌破20日线·5日线&lt;10日线）</td><td>指数 000819</td><td>载体最新日期 2026-11-27 未到 2026-11-30；未满足强化/走弱/拥挤条件</td></tr><tr><td>军工/安全</td><td>观察池</td><td><span class="badge s-observe">观察</span></td><td>-5.3%</td><td>1.39</td><td>20%</td><td>5/5</td><td>1</td><td>7</td><td>+5.8%</td><td>▼ 空头排列（跌破20日线·5日线&lt;10日线）</td><td>指数 399967</td><td>载体最新日期 2026-11-27 未到 2026-11-30；未满足强化/走弱/拥挤条件</td></tr><tr><td>出海/高端制造</td><td>观察池</td><td><span class="badge s-observe">观察</span></td><td>-1.3%</td><td>1.33</td><td>20%</td><td>5/5</td><td>2</td><td>73</td><td>-4.2%</td><td>▼ 空头排列（跌破20日线·5日线&lt;10日线）</td><td>龙头等权组合</td><td>载体最新日期 2026-11-27 未到 2026-11-30；未满足强化/走弱/拥挤条件</td></tr></tbody></table></div><p class="note">趋势映射规则：▲ 多头排列 = 站上20日线且5/10金叉或5日线高于10日线；▼ 空头排列 = 跌破20日线且5日线低于10日线；◆ 震荡整理 = 其余组合。</p>
+    </details>
+  </section>
+
+  
+</div>
+
+<div class="tabpane" id="tab-news">
+  <section>
+    <h2><span class="letter">A</span> 今日必看</h2>
+    <article class="news"><h4><a href="http://opinion.people.com.cn/n1/2026/1129/c461529-40842186.html" target="_blank" rel="noopener noreferrer">中国为全球贡献“发展红利”（国际论坛·读懂中国·读懂中国式现代化）</a></h4><p class="news-meta">人民日报 ｜ 2026-11-29 ｜ <span class="tag">中性</span> <span class="muted">影响主线：红利防御/高股息</span></p></article><article class="news"><h4><a href="http://opinion.people.com.cn/n1/2026/1127/c223228-40841771.html" target="_blank" rel="noopener noreferrer">壹时评：人工智能标准出海，让中国经验惠及全球</a></h4><p class="news-meta">人民日报 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：出海/高端制造</span></p></article><article class="news"><h4><a href="http://opinion.people.com.cn/n1/2026/1127/c461529-40841248.html" target="_blank" rel="noopener noreferrer">把体育“一阵火”变消费“长久热”</a></h4><p class="news-meta">人民日报 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：消费/内需</span></p></article><article class="news"><h4><a href="https://www.news.cn/politics/20261125/f26c7a72c63f40b4b3adb5ea686864cd/c.html" target="_blank" rel="noopener noreferrer">新华社消息丨《全民国防教育“十五五”规划》印发</a></h4><p class="news-meta">新华社 ｜ 2026-11-25 ｜ <span class="tag">中性</span> <span class="muted">影响主线：军工/安全</span></p></article><article class="news"><h4><a href="http://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112319381491628/index.html" target="_blank" rel="noopener noreferrer">中国人民银行行长潘功胜会见欧洲中央银行、欧盟委员会和欧元集团相关负责人</a></h4><p class="news-meta">中国人民银行 ｜ 2026-11-23 ｜ <span class="tag">中性</span> <span class="muted">影响主线：红利防御/高股息</span></p></article>
+  </section>
+
+  <section>
+    <h2><span class="letter">B</span> 公开政策与研报</h2>
+    <p class="note">政策与研报仅保留公开链接，不抓取付费全文。</p>
+    <div class="grid2">
+      <div class="panel"><h3>政策（最多6条）</h3><article class="news"><h4><a href="http://opinion.people.com.cn/n1/2026/1129/c461529-40842206.html" target="_blank" rel="noopener noreferrer">湾区立潮头 亚太共扬帆（观沧海）</a></h4><p class="news-meta">人民日报 ｜ 2026-11-29 ｜ <span class="tag">中性</span> <span class="muted">影响主线：未匹配</span></p></article><article class="news"><h4><a href="http://opinion.people.com.cn/n1/2026/1129/c461529-40842186.html" target="_blank" rel="noopener noreferrer">中国为全球贡献“发展红利”（国际论坛·读懂中国·读懂中国式现代化）</a></h4><p class="news-meta">人民日报 ｜ 2026-11-29 ｜ <span class="tag">中性</span> <span class="muted">影响主线：红利防御/高股息</span></p></article><article class="news"><h4><a href="http://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112718161199485/index.html" target="_blank" rel="noopener noreferrer">中国人民银行发布《中国金融稳定报告（2026）》</a></h4><p class="news-meta">中国人民银行 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：未匹配</span></p><p class="news-summary">近日，中国人民银行发布了《中国金融稳定报告（2026）》。报告认为，2025年，面对复杂严峻的国内外形势，我国完整准确全面贯彻新发展理念，加快构建新发展格局，着力推动高质量发展，坚持稳中求进工作总基调，统筹国内国际两个大局，统筹发展和安全，经济顶压前行、向新向优发展，圆满实现经济</p></article><article class="news"><h4><a href="http://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112715482536082/index.html" target="_blank" rel="noopener noreferrer">中国人民银行有关部门负责人就 《大额存单管理办法》答记者问</a></h4><p class="news-meta">中国人民银行 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：未匹配</span></p><p class="news-summary">1、《大额存单管理办法》（以下简称《办法》）出台背景是什么？ 答：自2015年《大额存单管理暂行办法》（中国人民银行公告〔2015〕第13号）出台以来，大额存单市场取得长足发展，市场规模持续扩大，已成为金融机构流动性管理和居民、企业财富管理的重要渠道。 随着我国利率市场化改革深入</p></article><article class="news"><h4><a href="http://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112715472222516/index.html" target="_blank" rel="noopener noreferrer">中国人民银行有关部门负责人就 《人民币存贷款利率管理规定》答记者问</a></h4><p class="news-meta">中国人民银行 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：未匹配</span></p><p class="news-summary">1、《人民币存贷款利率管理规定》（以下简称《规定》）出台背景是什么？ 答：随着利率市场化改革不断推进，利率的行政性管制逐步放开，各项存贷款利率由金融机构按市场化原则自主确定，中国人民银行负责利率政策的制定、执行和监管。同时，市场利率定价自律机制等行业自律组织也发挥着日益重要的作用</p></article><article class="news"><h4><a href="https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html" target="_blank" rel="noopener noreferrer">2026年1—10月份全国规模以上工业企业利润增长16.0%</a></h4><p class="news-meta">国家统计局 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：未匹配</span></p></article></div>
+      <div class="panel"><h3>研报（最多6条）</h3><article class="news"><h4><a href="https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202611291832160688" target="_blank" rel="noopener noreferrer">机械设备行业跟踪周报：推荐全球份额提升的工程机械&amp;叉车；看好半导体设备确定性投资机会</a></h4><p class="news-meta">东吴证券 ｜ 2026-11-29 ｜ <span class="tag">偏多</span> <span class="muted">影响主线：半导体/国产替代</span></p><p class="news-summary">通用设备｜增持｜东吴证券</p></article><article class="news"><h4><a href="https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202611291832160405" target="_blank" rel="noopener noreferrer">电力设备新能源行业点评：德州数据中心环境审批恢复的来龙去脉以及短期推荐</a></h4><p class="news-meta">国信证券 ｜ 2026-11-29 ｜ <span class="tag">偏多</span> <span class="muted">影响主线：半导体/国产替代</span></p><p class="news-summary">其他电源设备Ⅱ｜增持｜国信证券</p></article><article class="news"><h4><a href="https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202611291832160402" target="_blank" rel="noopener noreferrer">电力设备新能源行业点评：国网第六批特高压招标超200亿，十五五电网设备高增延续</a></h4><p class="news-meta">国信证券 ｜ 2026-11-29 ｜ <span class="tag">偏多</span> <span class="muted">影响主线：半导体/国产替代</span></p><p class="news-summary">其他电源设备Ⅱ｜增持｜国信证券</p></article><article class="news"><h4><a href="https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202611291832159019" target="_blank" rel="noopener noreferrer">2027年机械板块策略报告：海工船舶景气加速，AI应用方兴未艾</a></h4><p class="news-meta">国金证券 ｜ 2026-11-29 ｜ <span class="tag">中性</span> <span class="muted">影响主线：半导体/国产替代</span></p><p class="news-summary">专用设备｜国金证券</p></article><article class="news"><h4><a href="https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202611291832158978" target="_blank" rel="noopener noreferrer">电子行业周报：继续看好自主可控方向，AI PCB有望迎来估值修复</a></h4><p class="news-meta">国金证券 ｜ 2026-11-29 ｜ <span class="tag">偏多</span> <span class="muted">影响主线：半导体/国产替代</span></p><p class="news-summary">半导体｜买入｜国金证券</p></article><article class="news"><h4><a href="https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202611291832156227" target="_blank" rel="noopener noreferrer">机器人行业研究：小鹏2027量产在即，关注特斯拉机器人工厂召开股东大会</a></h4><p class="news-meta">国金证券 ｜ 2026-11-29 ｜ <span class="tag">偏多</span> <span class="muted">影响主线：半导体/国产替代</span></p><p class="news-summary">专用设备｜买入｜国金证券</p></article></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="letter">C</span> 实时快讯</h2>
+    <p class="note">财联社电报与华尔街见闻快讯，仅保留命中主线催化词的条目。</p>
+    <article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207481" target="_blank" rel="noopener noreferrer">日前召开的国务院常务会议研究持续深化资本市场投融资综合改革工作，围绕持续完善资本市场稳市机制、推动上市公司加大分红回购力</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:57 ｜ <span class="tag">偏多</span> <span class="muted">影响主线：红利防御/高股息</span></p><p class="news-summary">日前召开的国务院常务会议研究持续深化资本市场投融资综合改革工作，围绕持续完善资本市场稳市机制、推动上市公司加大分红回购力度、不断壮大中长期投资力量和依法强化资本市场全链条监管等作出部署。接受采访的多位券商首席分析师认为，此次会议释放的政策信号主要集中在两个方面：一是明确稳市力量、强化流动性保障；二是通过完善长期资金入市机制、提高上市公司回报和加强市场治理，增强资本市场内在稳定性。（中证报）</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207479" target="_blank" rel="noopener noreferrer">11月27日召开的国务院常务会议指出，资本市场事关经济发展大局。要推动上市公司加大分红、回购力度，加力发挥“国家队”稳市</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:51 ｜ <span class="tag">偏多</span> <span class="muted">影响主线：红利防御/高股息</span></p><p class="news-summary">11月27日召开的国务院常务会议指出，资本市场事关经济发展大局。要推动上市公司加大分红、回购力度，加力发挥“国家队”稳市作用，进一步优化中央汇金公司的类“平准基金”功能，提供充足流动性保障。过去两个月来，大量资金借道股票型ETF入市，净流入接近8500亿元，释放出稳定市场的强烈信号。通过拆解此轮资金流向可以发现，最初入市资金主要买入价值风格ETF，接下来是兼顾均衡风格ETF，最近则是大量涌入成长风格ETF，此轮资金流向的重心从稳市场转向</p></article><article class="news"><h4>高分红导向获认可 公募REITs近一年收益分配近130亿元</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:50:22 ｜ <span class="tag">中性</span> <span class="muted">影响主线：红利防御/高股息</span></p><p class="news-summary">【高分红导向获认可 公募REITs近一年收益分配近130亿元】财联社11月30日电，在高分红导向下，公募REITs近一年分红总额已接近130亿元。近期，多只REITs分红，部分产品年内已分红4次。部分业内人士认为，强制分红机制是REITs现金流回报的基础，持续兑现的收益彰显出底层资产的运营成色，但板块基本面分化、二级市场调整等因素不容忽视，投资者不宜简单将高分红等同于稳收益，仍需立足长久期视角甄别资产质量。</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207477" target="_blank" rel="noopener noreferrer">11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:39 ｜ <span class="tag">中性</span> <span class="muted">影响主线：医药/创新药</span></p><p class="news-summary">11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默德·齐尚·阿里身体状态良好，神舟二十三号载人飞行任务取得圆满成功，首次中外航天员联合飞行顺利完成。（新华社）</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207471" target="_blank" rel="noopener noreferrer">英伟达CEO黄仁勋预计不会出席即将在美国华盛顿特区举行的英伟达2026年GPU技术大会（GTC）的公开活动。（华尔街日报</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:24 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长</span></p><p class="news-summary">英伟达CEO黄仁勋预计不会出席即将在美国华盛顿特区举行的英伟达2026年GPU技术大会（GTC）的公开活动。（华尔街日报）</p></article><article class="news"><h4>也门胡塞武装称对停火倡议作出“积极回应”</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:23:27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：出海/高端制造</span></p><p class="news-summary">【也门胡塞武装称对停火倡议作出“积极回应”】财联社11月30日电，也门胡塞武装“最高政治委员会”主席迈赫迪·马沙特29日通过该组织控制的马西拉电视台发表声明说，胡塞武装已对一份由阿曼斡旋的与沙特阿拉伯的和平倡议作出“积极回应”，但沙特方面尚未回应。声明说，该倡议要求双方“在陆地、海上和空中全面停火”，“重新开放两国所有机场和港口”，并承诺不对这些设施实施袭击或封锁。倡议还包括，确保也门石油出口不受阻碍、释放双方关押的所有被俘人员、取消对</p></article><article class="news"><h4>美联储12月加息25个基点的概率为98.9%</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:13:47 ｜ <span class="tag">中性</span> <span class="muted">影响主线：黄金/贵金属</span></p><p class="news-summary">【美联储12月加息25个基点的概率为98.9%】财联社11月30日电，据CME“美联储观察”：美联储12月维持不变的概率为1.1%，加息25个基点的概率为98.9%。美联储到明年1月维持不变的概率为0.4%，累计加息25个基点的概率33.8%，累计加息50个基点的概率为65.9%。</p></article><article class="news"><h4>周一（11月30日）重点关注财经事件和经济数据</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:00:31 ｜ <span class="tag">中性</span> <span class="muted">影响主线：消费/内需</span></p><p class="news-summary">【周一（11月30日）重点关注财经事件和经济数据】 ①09:05 日本央行行长植田和男发表讲话； ②09:30 中国11月官方制造业PMI； ③16:00 瑞士11月KOF经济领先指标； ④17:30 英国10月央行抵押贷款许可； ⑤21:00 德国11月CPI月率初值； ⑥21:30 加拿大9月GDP月率； ⑦22:30 欧洲央行行长拉加德发言； ⑧22:45 美国11月芝加哥PMI； ⑨23:30 美国11月达拉斯联储商业活动指数；</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207465" target="_blank" rel="noopener noreferrer">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 05:39 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长、半导体/国产替代</span></p><p class="news-summary">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</p></article><article class="news"><h4>特朗普：英伟达CEO黄仁勋将推出新芯片</h4><p class="news-meta">财联社 ｜ 2026-11-30 05:35:38 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长、半导体/国产替代</span></p><p class="news-summary">【特朗普：英伟达CEO黄仁勋将推出新芯片】财联社11月30日电，美国总统特朗普称，英伟达CEO黄仁勋将推出新芯片。</p></article>
+  </section>
+
+  <section>
+    <h2><span class="letter">D</span> 隔夜国际要闻</h2>
+    <article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207471" target="_blank" rel="noopener noreferrer">英伟达CEO黄仁勋预计不会出席即将在美国华盛顿特区举行的英伟达2026年GPU技术大会（GTC）的公开活动。（华尔街日报</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:24 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长</span></p><p class="news-summary">英伟达CEO黄仁勋预计不会出席即将在美国华盛顿特区举行的英伟达2026年GPU技术大会（GTC）的公开活动。（华尔街日报）</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207465" target="_blank" rel="noopener noreferrer">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 05:39 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长、半导体/国产替代</span></p><p class="news-summary">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207457" target="_blank" rel="noopener noreferrer">周五，美国消费者在各大网店豪掷131亿美元，创下历史新高，而与此同时，实体店的购物热度正持续降温。这一数据超出了电商追踪</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-29 22:42 ｜ <span class="tag">中性</span> <span class="muted">影响主线：消费/内需</span></p><p class="news-summary">周五，美国消费者在各大网店豪掷131亿美元，创下历史新高，而与此同时，实体店的购物热度正持续降温。这一数据超出了电商追踪机构Adobe Analytics的预期，同比增长11%。部分创纪录的销售额要归因于通货膨胀（物价上涨）。不过，Salesforce表示，“黑色星期五”的促销活动数量仍增长了5%。与此同时，行业研究公司Retail Next的数据显示，实体店客流量下降了2.9%。</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207455" target="_blank" rel="noopener noreferrer">OPEC+七个成员国在声明中未提及任何石油产量配额变动。</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-29 22:26 ｜ <span class="tag">中性</span> <span class="muted">影响主线：周期/资源</span></p><p class="news-summary">OPEC+七个成员国在声明中未提及任何石油产量配额变动。</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207452" target="_blank" rel="noopener noreferrer">白宫顾问哈塞特：最终，私人行业的董事会针对英伟达和黄仁勋做决定。（CNN）</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-29 22:06 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长</span></p><p class="news-summary">白宫顾问哈塞特：最终，私人行业的董事会针对英伟达和黄仁勋做决定。（CNN）</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207444" target="_blank" rel="noopener noreferrer">一名代表称，OPEC+一个工作组将结束关于产量的会议。（彭博）</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-29 21:29 ｜ <span class="tag">中性</span> <span class="muted">影响主线：周期/资源</span></p><p class="news-summary">一名代表称，OPEC+一个工作组将结束关于产量的会议。（彭博）</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207440" target="_blank" rel="noopener noreferrer">据路透社援引一份未公开的法庭文件报道，随着德国汽车制造商大众汽车集团（Volkswagen AG）就创纪录的12亿美元补</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-29 20:43 ｜ <span class="tag">偏空</span> <span class="muted">影响主线：出海/高端制造</span></p><p class="news-summary">据路透社援引一份未公开的法庭文件报道，随着德国汽车制造商大众汽车集团（Volkswagen AG）就创纪录的12亿美元补税要求展开抗辩，印度政府指责大众汽车就竞争对手车企的进口关税操作方式发表了“具有误导性”的言论。 印度税务当局表示，大众汽车声称梅赛德斯-奔驰（Mercedes-Benz）、宝马（BMW AG）和起亚（Kia）等同行也采用类似进口方式的说法，所依据的是“片面/零碎”的数据，并得出了“错误的类比”。 大众汽车否认上述指控</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207433" target="_blank" rel="noopener noreferrer">据追踪伊朗市场报价的网站数据显示，周日，美元在伊朗公开外汇市场的汇率首次达到300万里亚尔，并在交易期间创下3,047,</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-29 19:44 ｜ <span class="tag">中性</span> <span class="muted">影响主线：未匹配</span></p><p class="news-summary">据追踪伊朗市场报价的网站数据显示，周日，美元在伊朗公开外汇市场的汇率首次达到300万里亚尔，并在交易期间创下3,047,000里亚尔的历史新高。随后里亚尔略有回升，美元交易价格回落至2,989,808里亚尔。TGJU指出，目前的官方汇率约为1美元兑196万里亚尔。</p></article>
+  </section>
+
+  <section>
+    <h2><span class="letter">E</span> 催化计数</h2>
+    <p class="note">同一事件多源只计一次；未命中主线显示 0。点计数可展开该主线条目。</p>
+    <p class="note" style="margin-top:4px">今日</p>
+    <div class="chips"><span class="chip chip-toggle" data-target="cat-t-0">AI算力/科技成长 <b>3</b></span><div class="chip-detail" id="cat-t-0"><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207471" target="_blank" rel="noopener noreferrer">英伟达CEO黄仁勋预计不会出席即将在美国华盛顿特区举行的英伟达2026年GPU技术大会（GTC）的公开活动。（华尔街日报</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:24 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长</span></p><p class="news-summary">英伟达CEO黄仁勋预计不会出席即将在美国华盛顿特区举行的英伟达2026年GPU技术大会（GTC）的公开活动。（华尔街日报）</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207465" target="_blank" rel="noopener noreferrer">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 05:39 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长、半导体/国产替代</span></p><p class="news-summary">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</p></article><article class="news"><h4>特朗普：英伟达CEO黄仁勋将推出新芯片</h4><p class="news-meta">财联社 ｜ 2026-11-30 05:35:38 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长、半导体/国产替代</span></p><p class="news-summary">【特朗普：英伟达CEO黄仁勋将推出新芯片】财联社11月30日电，美国总统特朗普称，英伟达CEO黄仁勋将推出新芯片。</p></article></div><span class="chip chip-toggle" data-target="cat-t-1">消费/内需 <b>1</b></span><div class="chip-detail" id="cat-t-1"><article class="news"><h4>周一（11月30日）重点关注财经事件和经济数据</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:00:31 ｜ <span class="tag">中性</span> <span class="muted">影响主线：消费/内需</span></p><p class="news-summary">【周一（11月30日）重点关注财经事件和经济数据】 ①09:05 日本央行行长植田和男发表讲话； ②09:30 中国11月官方制造业PMI； ③16:00 瑞士11月KOF经济领先指标； ④17:30 英国10月央行抵押贷款许可； ⑤21:00 德国11月CPI月率初值； ⑥21:30 加拿大9月GDP月率； ⑦22:30 欧洲央行行长拉加德发言； ⑧22:45 美国11月芝加哥PMI； ⑨23:30 美国11月达拉斯联储商业活动指数；</p></article></div><span class="chip chip-toggle" data-target="cat-t-2">红利防御/高股息 <b>3</b></span><div class="chip-detail" id="cat-t-2"><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207481" target="_blank" rel="noopener noreferrer">日前召开的国务院常务会议研究持续深化资本市场投融资综合改革工作，围绕持续完善资本市场稳市机制、推动上市公司加大分红回购力</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:57 ｜ <span class="tag">偏多</span> <span class="muted">影响主线：红利防御/高股息</span></p><p class="news-summary">日前召开的国务院常务会议研究持续深化资本市场投融资综合改革工作，围绕持续完善资本市场稳市机制、推动上市公司加大分红回购力度、不断壮大中长期投资力量和依法强化资本市场全链条监管等作出部署。接受采访的多位券商首席分析师认为，此次会议释放的政策信号主要集中在两个方面：一是明确稳市力量、强化流动性保障；二是通过完善长期资金入市机制、提高上市公司回报和加强市场治理，增强资本市场内在稳定性。（中证报）</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207479" target="_blank" rel="noopener noreferrer">11月27日召开的国务院常务会议指出，资本市场事关经济发展大局。要推动上市公司加大分红、回购力度，加力发挥“国家队”稳市</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:51 ｜ <span class="tag">偏多</span> <span class="muted">影响主线：红利防御/高股息</span></p><p class="news-summary">11月27日召开的国务院常务会议指出，资本市场事关经济发展大局。要推动上市公司加大分红、回购力度，加力发挥“国家队”稳市作用，进一步优化中央汇金公司的类“平准基金”功能，提供充足流动性保障。过去两个月来，大量资金借道股票型ETF入市，净流入接近8500亿元，释放出稳定市场的强烈信号。通过拆解此轮资金流向可以发现，最初入市资金主要买入价值风格ETF，接下来是兼顾均衡风格ETF，最近则是大量涌入成长风格ETF，此轮资金流向的重心从稳市场转向</p></article><article class="news"><h4>高分红导向获认可 公募REITs近一年收益分配近130亿元</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:50:22 ｜ <span class="tag">中性</span> <span class="muted">影响主线：红利防御/高股息</span></p><p class="news-summary">【高分红导向获认可 公募REITs近一年收益分配近130亿元】财联社11月30日电，在高分红导向下，公募REITs近一年分红总额已接近130亿元。近期，多只REITs分红，部分产品年内已分红4次。部分业内人士认为，强制分红机制是REITs现金流回报的基础，持续兑现的收益彰显出底层资产的运营成色，但板块基本面分化、二级市场调整等因素不容忽视，投资者不宜简单将高分红等同于稳收益，仍需立足长久期视角甄别资产质量。</p></article></div><span class="chip chip-toggle" data-target="cat-t-3">黄金/贵金属 <b>1</b></span><div class="chip-detail" id="cat-t-3"><article class="news"><h4>美联储12月加息25个基点的概率为98.9%</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:13:47 ｜ <span class="tag">中性</span> <span class="muted">影响主线：黄金/贵金属</span></p><p class="news-summary">【美联储12月加息25个基点的概率为98.9%】财联社11月30日电，据CME“美联储观察”：美联储12月维持不变的概率为1.1%，加息25个基点的概率为98.9%。美联储到明年1月维持不变的概率为0.4%，累计加息25个基点的概率33.8%，累计加息50个基点的概率为65.9%。</p></article></div><span class="chip chip-toggle" data-target="cat-t-4">医药/创新药 <b>1</b></span><div class="chip-detail" id="cat-t-4"><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207477" target="_blank" rel="noopener noreferrer">11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:39 ｜ <span class="tag">中性</span> <span class="muted">影响主线：医药/创新药</span></p><p class="news-summary">11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默德·齐尚·阿里身体状态良好，神舟二十三号载人飞行任务取得圆满成功，首次中外航天员联合飞行顺利完成。（新华社）</p></article></div><span class="chip chip-toggle" data-target="cat-t-5">半导体/国产替代 <b>2</b></span><div class="chip-detail" id="cat-t-5"><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207465" target="_blank" rel="noopener noreferrer">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 05:39 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长、半导体/国产替代</span></p><p class="news-summary">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</p></article><article class="news"><h4>特朗普：英伟达CEO黄仁勋将推出新芯片</h4><p class="news-meta">财联社 ｜ 2026-11-30 05:35:38 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长、半导体/国产替代</span></p><p class="news-summary">【特朗普：英伟达CEO黄仁勋将推出新芯片】财联社11月30日电，美国总统特朗普称，英伟达CEO黄仁勋将推出新芯片。</p></article></div><span class="chip chip-toggle" data-target="cat-t-6">周期/资源 <b>0</b></span><div class="chip-detail" id="cat-t-6"><p class="empty">该主线无命中条目。</p></div><span class="chip chip-toggle" data-target="cat-t-7">军工/安全 <b>0</b></span><div class="chip-detail" id="cat-t-7"><p class="empty">该主线无命中条目。</p></div><span class="chip chip-toggle" data-target="cat-t-8">出海/高端制造 <b>1</b></span><div class="chip-detail" id="cat-t-8"><article class="news"><h4>也门胡塞武装称对停火倡议作出“积极回应”</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:23:27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：出海/高端制造</span></p><p class="news-summary">【也门胡塞武装称对停火倡议作出“积极回应”】财联社11月30日电，也门胡塞武装“最高政治委员会”主席迈赫迪·马沙特29日通过该组织控制的马西拉电视台发表声明说，胡塞武装已对一份由阿曼斡旋的与沙特阿拉伯的和平倡议作出“积极回应”，但沙特方面尚未回应。声明说，该倡议要求双方“在陆地、海上和空中全面停火”，“重新开放两国所有机场和港口”，并承诺不对这些设施实施袭击或封锁。倡议还包括，确保也门石油出口不受阻碍、释放双方关押的所有被俘人员、取消对</p></article></div></div>
+    <p class="note" style="margin-top:8px">近5日</p>
+    <div class="chips"><span class="chip chip-toggle" data-target="cat-f-0">AI算力/科技成长 <b>3</b></span><div class="chip-detail" id="cat-f-0"><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207471" target="_blank" rel="noopener noreferrer">英伟达CEO黄仁勋预计不会出席即将在美国华盛顿特区举行的英伟达2026年GPU技术大会（GTC）的公开活动。（华尔街日报</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:24 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长</span></p><p class="news-summary">英伟达CEO黄仁勋预计不会出席即将在美国华盛顿特区举行的英伟达2026年GPU技术大会（GTC）的公开活动。（华尔街日报）</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207465" target="_blank" rel="noopener noreferrer">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 05:39 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长、半导体/国产替代</span></p><p class="news-summary">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</p></article><article class="news"><h4>特朗普：英伟达CEO黄仁勋将推出新芯片</h4><p class="news-meta">财联社 ｜ 2026-11-30 05:35:38 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长、半导体/国产替代</span></p><p class="news-summary">【特朗普：英伟达CEO黄仁勋将推出新芯片】财联社11月30日电，美国总统特朗普称，英伟达CEO黄仁勋将推出新芯片。</p></article></div><span class="chip chip-toggle" data-target="cat-f-1">消费/内需 <b>3</b></span><div class="chip-detail" id="cat-f-1"><article class="news"><h4>周一（11月30日）重点关注财经事件和经济数据</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:00:31 ｜ <span class="tag">中性</span> <span class="muted">影响主线：消费/内需</span></p><p class="news-summary">【周一（11月30日）重点关注财经事件和经济数据】 ①09:05 日本央行行长植田和男发表讲话； ②09:30 中国11月官方制造业PMI； ③16:00 瑞士11月KOF经济领先指标； ④17:30 英国10月央行抵押贷款许可； ⑤21:00 德国11月CPI月率初值； ⑥21:30 加拿大9月GDP月率； ⑦22:30 欧洲央行行长拉加德发言； ⑧22:45 美国11月芝加哥PMI； ⑨23:30 美国11月达拉斯联储商业活动指数；</p></article><article class="news"><h4><a href="http://opinion.people.com.cn/n1/2026/1127/c461529-40841248.html" target="_blank" rel="noopener noreferrer">把体育“一阵火”变消费“长久热”</a></h4><p class="news-meta">人民日报 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：消费/内需</span></p></article><article class="news"><h4><a href="https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202611271832114515" target="_blank" rel="noopener noreferrer">机构持仓视角下的东莞电子产业：聚焦AI算力硬件产业链</a></h4><p class="news-meta">东莞证券 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：消费/内需</span></p><p class="news-summary">消费电子｜东莞证券</p></article></div><span class="chip chip-toggle" data-target="cat-f-2">红利防御/高股息 <b>3</b></span><div class="chip-detail" id="cat-f-2"><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207481" target="_blank" rel="noopener noreferrer">日前召开的国务院常务会议研究持续深化资本市场投融资综合改革工作，围绕持续完善资本市场稳市机制、推动上市公司加大分红回购力</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:57 ｜ <span class="tag">偏多</span> <span class="muted">影响主线：红利防御/高股息</span></p><p class="news-summary">日前召开的国务院常务会议研究持续深化资本市场投融资综合改革工作，围绕持续完善资本市场稳市机制、推动上市公司加大分红回购力度、不断壮大中长期投资力量和依法强化资本市场全链条监管等作出部署。接受采访的多位券商首席分析师认为，此次会议释放的政策信号主要集中在两个方面：一是明确稳市力量、强化流动性保障；二是通过完善长期资金入市机制、提高上市公司回报和加强市场治理，增强资本市场内在稳定性。（中证报）</p></article><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207479" target="_blank" rel="noopener noreferrer">11月27日召开的国务院常务会议指出，资本市场事关经济发展大局。要推动上市公司加大分红、回购力度，加力发挥“国家队”稳市</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:51 ｜ <span class="tag">偏多</span> <span class="muted">影响主线：红利防御/高股息</span></p><p class="news-summary">11月27日召开的国务院常务会议指出，资本市场事关经济发展大局。要推动上市公司加大分红、回购力度，加力发挥“国家队”稳市作用，进一步优化中央汇金公司的类“平准基金”功能，提供充足流动性保障。过去两个月来，大量资金借道股票型ETF入市，净流入接近8500亿元，释放出稳定市场的强烈信号。通过拆解此轮资金流向可以发现，最初入市资金主要买入价值风格ETF，接下来是兼顾均衡风格ETF，最近则是大量涌入成长风格ETF，此轮资金流向的重心从稳市场转向</p></article><article class="news"><h4>高分红导向获认可 公募REITs近一年收益分配近130亿元</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:50:22 ｜ <span class="tag">中性</span> <span class="muted">影响主线：红利防御/高股息</span></p><p class="news-summary">【高分红导向获认可 公募REITs近一年收益分配近130亿元】财联社11月30日电，在高分红导向下，公募REITs近一年分红总额已接近130亿元。近期，多只REITs分红，部分产品年内已分红4次。部分业内人士认为，强制分红机制是REITs现金流回报的基础，持续兑现的收益彰显出底层资产的运营成色，但板块基本面分化、二级市场调整等因素不容忽视，投资者不宜简单将高分红等同于稳收益，仍需立足长久期视角甄别资产质量。</p></article></div><span class="chip chip-toggle" data-target="cat-f-3">黄金/贵金属 <b>1</b></span><div class="chip-detail" id="cat-f-3"><article class="news"><h4>美联储12月加息25个基点的概率为98.9%</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:13:47 ｜ <span class="tag">中性</span> <span class="muted">影响主线：黄金/贵金属</span></p><p class="news-summary">【美联储12月加息25个基点的概率为98.9%】财联社11月30日电，据CME“美联储观察”：美联储12月维持不变的概率为1.1%，加息25个基点的概率为98.9%。美联储到明年1月维持不变的概率为0.4%，累计加息25个基点的概率33.8%，累计加息50个基点的概率为65.9%。</p></article></div><span class="chip chip-toggle" data-target="cat-f-4">医药/创新药 <b>1</b></span><div class="chip-detail" id="cat-f-4"><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207477" target="_blank" rel="noopener noreferrer">11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 06:39 ｜ <span class="tag">中性</span> <span class="muted">影响主线：医药/创新药</span></p><p class="news-summary">11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默德·齐尚·阿里身体状态良好，神舟二十三号载人飞行任务取得圆满成功，首次中外航天员联合飞行顺利完成。（新华社）</p></article></div><span class="chip chip-toggle" data-target="cat-f-5">半导体/国产替代 <b>5</b></span><div class="chip-detail" id="cat-f-5"><article class="news"><h4><a href="https://wallstreetcn.com/livenews/3207465" target="_blank" rel="noopener noreferrer">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</a></h4><p class="news-meta">华尔街见闻 ｜ 2026-11-30 05:39 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长、半导体/国产替代</span></p><p class="news-summary">特朗普：英伟达即将推出两款新芯片，这将使Blackwell芯片过时。</p></article><article class="news"><h4>特朗普：英伟达CEO黄仁勋将推出新芯片</h4><p class="news-meta">财联社 ｜ 2026-11-30 05:35:38 ｜ <span class="tag">中性</span> <span class="muted">影响主线：AI算力/科技成长、半导体/国产替代</span></p><p class="news-summary">【特朗普：英伟达CEO黄仁勋将推出新芯片】财联社11月30日电，美国总统特朗普称，英伟达CEO黄仁勋将推出新芯片。</p></article><article class="news"><h4><a href="https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202611271832104284" target="_blank" rel="noopener noreferrer">具身智能机器人制造企业数智化转型白皮书：智启新程·质造未来</a></h4><p class="news-meta">用友网络 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：半导体/国产替代</span></p><p class="news-summary">专用设备｜用友网络</p></article><article class="news"><h4><a href="https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202611271832114481" target="_blank" rel="noopener noreferrer">机构持仓视角下的东莞机械产业：持仓分化与赛道机会</a></h4><p class="news-meta">东莞证券 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：半导体/国产替代</span></p><p class="news-summary">通用设备｜东莞证券</p></article><article class="news"><h4><a href="https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202611271832118999" target="_blank" rel="noopener noreferrer">2026年中国智能照护机器人行业深度研究：千万失能老人等待破局，谁能引爆智能照护市场（精华版）</a></h4><p class="news-meta">头豹研究院 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：半导体/国产替代</span></p><p class="news-summary">专用设备｜头豹研究院</p></article></div><span class="chip chip-toggle" data-target="cat-f-6">周期/资源 <b>0</b></span><div class="chip-detail" id="cat-f-6"><p class="empty">该主线无命中条目。</p></div><span class="chip chip-toggle" data-target="cat-f-7">军工/安全 <b>1</b></span><div class="chip-detail" id="cat-f-7"><article class="news"><h4><a href="https://www.news.cn/politics/20261125/f26c7a72c63f40b4b3adb5ea686864cd/c.html" target="_blank" rel="noopener noreferrer">新华社消息丨《全民国防教育“十五五”规划》印发</a></h4><p class="news-meta">新华社 ｜ 2026-11-25 ｜ <span class="tag">中性</span> <span class="muted">影响主线：军工/安全</span></p></article></div><span class="chip chip-toggle" data-target="cat-f-8">出海/高端制造 <b>2</b></span><div class="chip-detail" id="cat-f-8"><article class="news"><h4>也门胡塞武装称对停火倡议作出“积极回应”</h4><p class="news-meta">财联社 ｜ 2026-11-30 06:23:27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：出海/高端制造</span></p><p class="news-summary">【也门胡塞武装称对停火倡议作出“积极回应”】财联社11月30日电，也门胡塞武装“最高政治委员会”主席迈赫迪·马沙特29日通过该组织控制的马西拉电视台发表声明说，胡塞武装已对一份由阿曼斡旋的与沙特阿拉伯的和平倡议作出“积极回应”，但沙特方面尚未回应。声明说，该倡议要求双方“在陆地、海上和空中全面停火”，“重新开放两国所有机场和港口”，并承诺不对这些设施实施袭击或封锁。倡议还包括，确保也门石油出口不受阻碍、释放双方关押的所有被俘人员、取消对</p></article><article class="news"><h4><a href="http://opinion.people.com.cn/n1/2026/1127/c223228-40841771.html" target="_blank" rel="noopener noreferrer">壹时评：人工智能标准出海，让中国经验惠及全球</a></h4><p class="news-meta">人民日报 ｜ 2026-11-27 ｜ <span class="tag">中性</span> <span class="muted">影响主线：出海/高端制造</span></p></article></div></div>
+  </section>
+
+  <section>
+    <h2><span class="letter">F</span> 涨停方向热度</h2>
+    <p class="note">仅作情绪验证，不参与核心判定。默认只显示主线池与连续两日候选方向。</p>
+    <div class="limit-toolbar"><label><input type="checkbox" id="lu-show-all"> 显示全部（含非主线池方向）</label></div><div class="table-wrap limit-table"><table id="lu-table"><thead><tr><th>细分方向</th><th>今日涨停家数</th><th>连板家数</th><th>首板家数</th><th>近5日序列</th><th>近5日趋势</th><th>是否属于主线池</th><th>备注</th></tr></thead><tbody><tr><td>半导体</td><td>64</td><td>2</td><td>62</td><td>2 → 0 → 0 → 2 → 64</td><td>递增</td><td>是（半导体/国产替代）</td><td>—</td></tr><tr><td>IT服务Ⅱ</td><td>34</td><td>1</td><td>33</td><td>6 → 0 → 2 → 1 → 34</td><td>递增</td><td>是（AI算力/科技成长）</td><td>—</td></tr><tr><td>汽车零部</td><td>24</td><td>1</td><td>23</td><td>22 → 8 → 2 → 4 → 24</td><td>递增</td><td>是（出海/高端制造）</td><td>—</td></tr><tr><td>通用设备</td><td>24</td><td>1</td><td>23</td><td>16 → 5 → 2 → 5 → 24</td><td>递增</td><td>是（出海/高端制造）</td><td>—</td></tr><tr><td>元件</td><td>21</td><td>3</td><td>18</td><td>9 → 1 → 1 → 5 → 21</td><td>递增</td><td>是（AI算力/科技成长、半导体/国产替代）</td><td>—</td></tr><tr><td>通信设备</td><td>21</td><td>1</td><td>20</td><td>0 → 0 → 0 → 2 → 21</td><td>递增</td><td>是（AI算力/科技成长）</td><td>—</td></tr><tr><td>专用设备</td><td>18</td><td>0</td><td>18</td><td>6 → 2 → 0 → 1 → 18</td><td>递增</td><td>是（出海/高端制造）</td><td>—</td></tr><tr><td>软件开发</td><td>16</td><td>1</td><td>15</td><td>1 → 1 → 0 → 1 → 16</td><td>递增</td><td>是（AI算力/科技成长）</td><td>—</td></tr><tr><td>光学光电</td><td>13</td><td>0</td><td>13</td><td>5 → 2 → 0 → 1 → 13</td><td>递增</td><td>是（AI算力/科技成长、半导体/国产替代）</td><td>—</td></tr><tr><td>计算机设</td><td>12</td><td>2</td><td>10</td><td>5 → 2 → 1 → 2 → 12</td><td>递增</td><td>是（AI算力/科技成长）</td><td>—</td></tr><tr><td>消费电子</td><td>11</td><td>0</td><td>11</td><td>3 → 2 → 1 → 0 → 11</td><td>递增</td><td>是（AI算力/科技成长）</td><td>—</td></tr><tr><td>化学制品</td><td>10</td><td>2</td><td>8</td><td>5 → 2 → 0 → 5 → 10</td><td>递增</td><td>否</td><td>连续2日≥3家，未在主线池，进入候选观察</td></tr><tr class="filter-hidden" data-extra="1"><td>电子化学</td><td>9</td><td>0</td><td>9</td><td>1 → 0 → 0 → 0 → 9</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>自动化设</td><td>9</td><td>1</td><td>8</td><td>5 → 1 → 0 → 1 → 9</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>化学原料</td><td>7</td><td>0</td><td>7</td><td>0 → 1 → 2 → 2 → 7</td><td>递增</td><td>是（周期/资源）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>专业工程</td><td>6</td><td>0</td><td>6</td><td>0 → 0 → 0 → 0 → 6</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>其他电源</td><td>6</td><td>0</td><td>6</td><td>0 → 0 → 0 → 0 → 6</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>军工电子</td><td>6</td><td>0</td><td>6</td><td>1 → 0 → 0 → 0 → 6</td><td>递增</td><td>是（军工/安全）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>房地产开</td><td>6</td><td>0</td><td>6</td><td>0 → 0 → 0 → 0 → 6</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>塑料</td><td>5</td><td>0</td><td>5</td><td>4 → 2 → 0 → 0 → 5</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>通信服务</td><td>5</td><td>1</td><td>4</td><td>1 → 1 → 0 → 1 → 5</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>其他电子</td><td>4</td><td>0</td><td>4</td><td>0 → 0 → 0 → 0 → 4</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>包装印刷</td><td>4</td><td>2</td><td>2</td><td>1 → 0 → 0 → 2 → 4</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>电网设备</td><td>4</td><td>1</td><td>3</td><td>0 → 1 → 0 → 1 → 4</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>装修建材</td><td>4</td><td>0</td><td>4</td><td>1 → 0 → 0 → 0 → 4</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>装修装饰</td><td>4</td><td>3</td><td>1</td><td>1 → 1 → 1 → 3 → 4</td><td>递增</td><td>否</td><td>连续2日≥3家，未在主线池，进入候选观察</td></tr><tr class="filter-hidden" data-extra="1"><td>金属新材</td><td>4</td><td>0</td><td>4</td><td>0 → 0 → 0 → 0 → 4</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>小金属</td><td>3</td><td>0</td><td>3</td><td>0 → 0 → 0 → 0 → 3</td><td>递增</td><td>是（周期/资源）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>照明设备</td><td>3</td><td>0</td><td>3</td><td>2 → 2 → 0 → 0 → 3</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>物流</td><td>3</td><td>0</td><td>3</td><td>0 → 1 → 0 → 0 → 3</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>轨交设备</td><td>3</td><td>0</td><td>3</td><td>0 → 0 → 0 → 0 → 3</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>一般零售</td><td>2</td><td>1</td><td>1</td><td>3 → 1 → 4 → 3 → 2</td><td>递减</td><td>是（消费/内需）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>专业服务</td><td>2</td><td>1</td><td>1</td><td>0 → 0 → 0 → 1 → 2</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>化学制药</td><td>2</td><td>1</td><td>1</td><td>2 → 1 → 8 → 1 → 2</td><td>递减</td><td>是（医药/创新药）</td><td>—</td></tr><tr><td>医疗服务</td><td>2</td><td>0</td><td>2</td><td>3 → 0 → 1 → 0 → 2</td><td>递增</td><td>是（医药/创新药）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>多元金融</td><td>2</td><td>0</td><td>2</td><td>0 → 0 → 0 → 0 → 2</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>家居用品</td><td>2</td><td>0</td><td>2</td><td>1 → 2 → 0 → 0 → 2</td><td>递增</td><td>是（消费/内需）</td><td>—</td></tr><tr><td>家电零部</td><td>2</td><td>0</td><td>2</td><td>2 → 1 → 0 → 0 → 2</td><td>递增</td><td>是（消费/内需、出海/高端制造）</td><td>—</td></tr><tr><td>工业金属</td><td>2</td><td>0</td><td>2</td><td>0 → 0 → 0 → 0 → 2</td><td>递增</td><td>是（周期/资源）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>房屋建设</td><td>2</td><td>0</td><td>2</td><td>0 → 0 → 0 → 0 → 2</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>服装家纺</td><td>2</td><td>0</td><td>2</td><td>1 → 3 → 0 → 0 → 2</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>橡胶</td><td>2</td><td>0</td><td>2</td><td>0 → 0 → 0 → 0 → 2</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>环境治理</td><td>2</td><td>0</td><td>2</td><td>3 → 0 → 0 → 0 → 2</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>玻璃玻纤</td><td>2</td><td>0</td><td>2</td><td>0 → 0 → 0 → 0 → 2</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>电池</td><td>2</td><td>0</td><td>2</td><td>1 → 0 → 0 → 0 → 2</td><td>递增</td><td>是（出海/高端制造）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>纺织制造</td><td>2</td><td>1</td><td>1</td><td>3 → 1 → 2 → 1 → 2</td><td>持平</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>证券Ⅱ</td><td>2</td><td>0</td><td>2</td><td>0 → 0 → 0 → 0 → 2</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>贵金属</td><td>2</td><td>1</td><td>1</td><td>0 → 0 → 0 → 1 → 2</td><td>递增</td><td>是（黄金/贵金属）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>出版</td><td>1</td><td>0</td><td>1</td><td>1 → 0 → 2 → 1 → 1</td><td>递减</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>基础建设</td><td>1</td><td>0</td><td>1</td><td>0 → 0 → 0 → 0 → 1</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>小家电</td><td>1</td><td>0</td><td>1</td><td>1 → 1 → 1 → 0 → 1</td><td>持平</td><td>是（消费/内需、出海/高端制造）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>工程咨询</td><td>1</td><td>0</td><td>1</td><td>0 → 0 → 0 → 2 → 1</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>工程机械</td><td>1</td><td>0</td><td>1</td><td>2 → 1 → 0 → 0 → 1</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>广告营销</td><td>1</td><td>0</td><td>1</td><td>1 → 0 → 0 → 0 → 1</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>摩托车及</td><td>1</td><td>0</td><td>1</td><td>1 → 0 → 0 → 0 → 1</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>教育</td><td>1</td><td>0</td><td>1</td><td>1 → 0 → 0 → 0 → 1</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>煤炭开采</td><td>1</td><td>0</td><td>1</td><td>0 → 0 → 0 → 0 → 1</td><td>递增</td><td>是（红利防御/高股息、周期/资源）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>燃气Ⅱ</td><td>1</td><td>0</td><td>1</td><td>4 → 0 → 1 → 0 → 1</td><td>持平</td><td>否</td><td>—</td></tr><tr><td>电力</td><td>1</td><td>0</td><td>1</td><td>0 → 0 → 1 → 1 → 1</td><td>持平</td><td>是（红利防御/高股息）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>电机Ⅱ</td><td>1</td><td>0</td><td>1</td><td>4 → 0 → 0 → 0 → 1</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>综合Ⅱ</td><td>1</td><td>0</td><td>1</td><td>0 → 0 → 0 → 0 → 1</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>航空装备</td><td>1</td><td>1</td><td>0</td><td>0 → 1 → 1 → 1 → 1</td><td>持平</td><td>是（军工/安全）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>调味发酵</td><td>1</td><td>0</td><td>1</td><td>0 → 0 → 0 → 0 → 1</td><td>递增</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>造纸</td><td>1</td><td>1</td><td>0</td><td>1 → 0 → 1 → 3 → 1</td><td>持平</td><td>否</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>非金属材</td><td>1</td><td>0</td><td>1</td><td>0 → 0 → 0 → 0 → 1</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>风电设备</td><td>1</td><td>0</td><td>1</td><td>0 → 0 → 0 → 0 → 1</td><td>递增</td><td>是（出海/高端制造）</td><td>—</td></tr><tr class="filter-hidden" data-extra="1"><td>饰品</td><td>1</td><td>0</td><td>1</td><td>1 → 0 → 0 → 0 → 1</td><td>递增</td><td>否</td><td>—</td></tr><tr><td>黑色家电</td><td>1</td><td>0</td><td>1</td><td>0 → 0 → 0 → 0 → 1</td><td>递增</td><td>是（消费/内需、出海/高端制造）</td><td>—</td></tr></tbody></table></div>
+  </section>
+</div>
+
+<footer>
+  <p>数据来源：中国政府网、央行、证监会、统计局、人民日报、新华社、东方财富研报、华尔街见闻、财联社、腾讯/新浪行情、东方财富涨停池。</p>
+  <p>本看板仅用于研究与信息整理，不构成任何投资建议；不对涨跌做预测。</p>
+  <p>历史归档。页面由 <code>publish.py</code> 从本地快照生成。</p>
+</footer>
+
+</div>
+<script>(function(){
+  var tabs=document.querySelectorAll('.tab');
+  function switchTab(name){
+    for(var i=0;i<tabs.length;i++){tabs[i].classList.toggle('active',tabs[i].getAttribute('data-tab')===name);}
+    var panes=document.querySelectorAll('.tabpane');
+    for(var j=0;j<panes.length;j++){panes[j].classList.toggle('active',panes[j].id==='tab-'+name);}
+    if(location.hash!=='#'+name){history.replaceState(null,'','#'+name);}
+  }
+  function initTab(){
+    var h=location.hash.replace('#','');
+    var v=(h==='news'||h==='mainline');
+    switchTab(v?h:'mainline');
+  }
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click',function(){switchTab(this.getAttribute('data-tab'));});
+  }
+  window.addEventListener('hashchange',function(){
+    var h=location.hash.replace('#','');
+    if(h==='news'||h==='mainline'){switchTab(h);}
+  });
+  initTab();
+  var lu=document.getElementById('lu-show-all');
+  function applyLu(){
+    if(!lu){return;}
+    var rows=document.querySelectorAll('#lu-table tbody tr[data-extra="1"]');
+    for(var i=0;i<rows.length;i++){rows[i].classList.toggle('filter-hidden',!lu.checked);}
+  }
+  if(lu){lu.addEventListener('change',applyLu);applyLu();}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('.chip-toggle'):null;
+    if(!t){return;}
+    var d=document.getElementById(t.getAttribute('data-target'));
+    if(d){d.classList.toggle('open');}
+  });
+})();</script>
+</body>
+</html>
